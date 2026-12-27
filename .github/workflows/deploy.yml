@@ -22,10 +22,10 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: Build project
-        run: yarn build
+        run: npm run build
         env:
           BEATRICE_API_KEY_FR: ${{ secrets.BEATRICE_API_KEY_FR }}
           BEATRICE_API_KEY_EN: ${{ secrets.BEATRICE_API_KEY_EN }}
