@@ -26,6 +26,9 @@ jobs:
 
       - name: Build project
         run: yarn build
+        env:
+          BEATRICE_API_KEY_FR: ${{ secrets.BEATRICE_API_KEY_FR }}
+          BEATRICE_API_KEY_EN: ${{ secrets.BEATRICE_API_KEY_EN }}
 
       - name: 📂 Deploy via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

@@ -164,15 +164,13 @@ export default async function ProjectsPage({ params }) {
                     </span>
                   ))}
                 </div>
-                {project.link && (
-                  <a
-                    href={`/${locale}/projects/${project.slug}`}
-                    rel="noopener noreferrer"
-                    className="mt-4 btn btn-primary btn-outline btn-sm w-full"
-                  >
-                    {locale === "fr" ? "Voir le projet" : "See the project"}
-                  </a>
-                )}
+                <a
+                  href={`/${locale}/projects/${project.slug}`}
+                  rel="noopener noreferrer"
+                  className="mt-4 btn btn-primary btn-outline btn-sm w-full"
+                >
+                  {locale === "fr" ? "Voir le projet" : "See the project"}
+                </a>
               </div>
             </div>
           ))}

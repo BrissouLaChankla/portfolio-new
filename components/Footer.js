@@ -2,19 +2,14 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { GEO_PAGE_ORDER, getRegistryForGeoKey } from "@/data/geoDeveloperPageRegistry";
-
-// 🗝️ Token par locale
-const TOKENS = {
-  fr: "814c322b-89bb-4ad9-b703-5c8910371c09",
-  en: "f71a551a-499b-4934-96ca-df4b4d8c3dab",
-};
+import { BEATRICE_API, TOKENS } from "@/utils/beatrice";
 
 export default async function Footer() {
   const locale = await getLocale();
   const token = TOKENS[locale] || TOKENS.fr; // fallback sur français
 
   const articles = await fetch(
-    `https://beatrice.app/api/articles?token=${token}&limit=3&onlyPublished=true`
+    `${BEATRICE_API}/articles?token=${token}&limit=3&onlyPublished=true`
   );
   const { data } = await articles.json();
 

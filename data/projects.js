@@ -23,7 +23,6 @@ export const getProjects = (tProjects = null) => [
     slug: "beatrice",
     isFavorite: true,
     isSideProject: true,
-    link: "https://beatrice.app",
     mockups: [
       "https://about-lime.vercel.app/_next/image?url=%2Fassets%2Fprojects%2Fnekjeu.png&w=3840&q=75",
       "https://about-lime.vercel.app/_next/image?url=%2Fassets%2Fprojects%2Fg2.png&w=3840&q=75",

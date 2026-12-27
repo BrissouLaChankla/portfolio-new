@@ -2,23 +2,18 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getReadingTime, getPublishedAt } from "@/utils/blog";
+import { BEATRICE_API, TOKENS } from "@/utils/beatrice";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
-// 🗝️ Token par locale
-const TOKENS = {
-  fr: "814c322b-89bb-4ad9-b703-5c8910371c09",
-  en: "f71a551a-499b-4934-96ca-df4b4d8c3dab",
-};
-
 function apiList(locale, qs = "") {
   const token = TOKENS[locale];
-  return `https://beatrice.app/api/articles?token=${token}&onlyPublished=true${qs}`;
+  return `${BEATRICE_API}/articles?token=${token}&onlyPublished=true${qs}`;
 }
 function apiOne(locale, slug) {
   const token = TOKENS[locale];
-  return `https://beatrice.app/api/articles/${slug}?token=${token}`;
+  return `${BEATRICE_API}/articles/${slug}?token=${token}`;
 }
 
 export async function generateStaticParams() {

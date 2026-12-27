@@ -1,14 +1,9 @@
 // app/sitemap.xml/route.js
 import { getProjects } from "../../data/projects.js";
 import { getAllGeoLandingUrls } from "../../data/geoDeveloperSEO.js";
+import { BEATRICE_API, TOKENS } from "@/utils/beatrice";
 
 const BASE_URL = "https://brice-eliasse.com";
-
-// Tokens par langue (ton CMS headless)
-const TOKENS = {
-  fr: "814c322b-89bb-4ad9-b703-5c8910371c09",
-  en: "f71a551a-499b-4934-96ca-df4b4d8c3dab",
-};
 
 // selon ta pagination (9 par page dans ton code)
 const PAGE_SIZE = 9;
@@ -24,10 +19,10 @@ async function getLocalesMaps() {
   // pages d'index (pour calculer le nombre total de pages par locale)
   const [frPage1, enPage1] = await Promise.all([
     getJSON(
-      `https://beatrice.app/api/articles?token=${TOKENS.fr}&page=1&limit=${PAGE_SIZE}`
+      `${BEATRICE_API}/articles?token=${TOKENS.fr}&page=1&limit=${PAGE_SIZE}`
     ),
     getJSON(
-      `https://beatrice.app/api/articles?token=${TOKENS.en}&page=1&limit=${PAGE_SIZE}`
+      `${BEATRICE_API}/articles?token=${TOKENS.en}&page=1&limit=${PAGE_SIZE}`
     ),
   ]);
 
@@ -36,8 +31,8 @@ async function getLocalesMaps() {
 
   // slugs d’articles par locale
   const [frSlugs, enSlugs] = await Promise.all([
-    getJSON(`https://beatrice.app/api/slugs?token=${TOKENS.fr}`),
-    getJSON(`https://beatrice.app/api/slugs?token=${TOKENS.en}`),
+    getJSON(`${BEATRICE_API}/slugs?token=${TOKENS.fr}`),
+    getJSON(`${BEATRICE_API}/slugs?token=${TOKENS.en}`),
   ]);
 
   return { frPages, enPages, frSlugs, enSlugs };

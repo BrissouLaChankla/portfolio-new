@@ -4,18 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { BEATRICE_API, TOKENS } from "@/utils/beatrice";
 
 export const revalidate = 3600;
 
-// 🗝️ Token par locale
-const TOKENS = {
-  fr: "814c322b-89bb-4ad9-b703-5c8910371c09",
-  en: "f71a551a-499b-4934-96ca-df4b4d8c3dab",
-};
-
 function apiUrl(locale, page) {
   const token = TOKENS[locale];
-  return `https://beatrice.app/api/articles?page=${page}&limit=9&token=${token}`;
+  return `${BEATRICE_API}/articles?page=${page}&limit=9&token=${token}`;
 }
 
 export async function generateStaticParams() {
